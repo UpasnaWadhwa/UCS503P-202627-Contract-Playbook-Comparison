@@ -14,7 +14,7 @@ authors = [
 # ]
 description = "UCS503 : Software Engineering : Project Sample"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 classifiers = [
     # See: https://pypi.org/classifiers/
     "Programming Language :: Python :: 3",
@@ -37,4 +37,5 @@ Issues = "https://github.com/tiet-unc512/ucs503p-202627odd-template/issues"
 pythonpath = [
   "code"
 ]
+testpaths = ["code/tests"]
 # THE END -------------------------------------------
