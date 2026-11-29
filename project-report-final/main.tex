@@ -1,0 +1,271 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[margin=25mm,headheight=24.1pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hypertexnames=false]{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{pdfpages}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+\usepackage{needspace}
+\usepackage{seqsplit}
+\definecolor{ThaparRed}{HTML}{B21F35}
+\definecolor{DeepNavy}{HTML}{18324B}
+\definecolor{Slate}{HTML}{526477}
+\definecolor{SoftRule}{HTML}{D5DDE5}
+\definecolor{BrandBlack}{HTML}{000000}
+\hypersetup{colorlinks=true,linkcolor=DeepNavy,citecolor=ThaparRed,urlcolor=ThaparRed,pdfauthor={Mannat; Upasna Wadhwa; Yuvicka},pdftitle={Contract Playbook Comparison System - Final Project Report}}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\hyphenpenalty=2000
+\setcounter{LTchunksize}{50}
+\setlength{\parskip}{5pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate} CONTRACT PLAYBOOK COMPARISON SYSTEM}
+\fancyhead[R]{\small\color{Slate} UCS503P}
+\fancyfoot[C]{\small\color{Slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{SoftRule}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{Slate}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{DeepNavy}}
+  {\filleft\large\color{ThaparRed}\chaptertitlename\ \thechapter}
+  {0.8ex}
+  {\titlerule[0.8pt]\vspace{1.1ex}\raggedright\huge}
+\titlespacing*{\chapter}{0pt}{-5pt}{22pt}
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{DeepNavy}}
+  {\thesection}{0.7em}{}[\vspace{1pt}{\color{SoftRule}\titlerule}]
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{Slate}}
+  {\thesubsection}{0.7em}{}
+
+% Works whether main.tex sits next to figures/ (Overleaf root) or one level above.
+\graphicspath{{./}{Final_Project_Report/}}
+\newcommand{\reportasset}[1]{figures/#1}
+\newcommand{\appendixprefix}{}
+\IfFileExists{appendices/Contract_Playbook_Final_Test_Cases.pdf}{}{\renewcommand{\appendixprefix}{Final_Project_Report/}}
+\newcommand{\reportappendix}[1]{\appendixprefix appendices/#1}
+\newcommand{\status}[1]{\texttt{#1}}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\includegraphics[width=58mm]{\reportasset{thapar_logo_white.png}}\par
+\vspace{3mm}
+{\small\bfseries\color{Slate}Department of Computer Science and Engineering\par}
+\vspace{4mm}
+{\color{SoftRule}\rule{\textwidth}{0.7pt}}\par
+\raggedright
+\vspace{14mm}
+\noindent{\color{ThaparRed}\rule{22mm}{2.2pt}}\par
+\vspace{5mm}
+{\large\bfseries\color{Slate}UCS503P  |  SOFTWARE ENGINEERING  |  2026--2027 ODD\par}
+\vspace{5mm}
+{\fontsize{30}{35}\selectfont\bfseries\color{DeepNavy}Contract Playbook\\Comparison System\par}
+\vspace{3mm}
+{\Large\bfseries\color{ThaparRed}Final Project Report\par}
+\vspace{4mm}
+{\normalsize\color{Slate}Evidence-grounded contract review using hybrid retrieval and local language models\par}
+
+\vfill
+\noindent{\color{SoftRule}\rule{\textwidth}{0.7pt}}\par
+\vspace{5mm}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  {\small\bfseries\color{ThaparRed}PROJECT TEAM} & {\small\bfseries\color{ThaparRed}ACADEMIC DETAILS}\\[2mm]
+  \textbf{Mannat}  |  1024240023 & Course: UCS503P -- Software Engineering\\
+  \textbf{Upasna Wadhwa}  |  1024240022 & Supervisor: Dr Jeelani Asif\\
+  \textbf{Yuvicka}  |  1024240016 & Department: Computer Science and Engineering
+\end{tabularx}
+\vspace{9mm}
+{\small\color{Slate}29 November 2026\par}
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{Executive Summary}
+\addcontentsline{toc}{chapter}{Executive Summary}
+This project implements a document-grounded contract review workflow. A user supplies an approved playbook in JSON and a contract in PDF, text, or Markdown. The application extracts and segments contract text, retrieves candidate evidence for each playbook position using lexical and, when available, semantic retrieval, and asks a local Ollama model to classify the evidence. Evidence quotes are checked against retrieved source text. Unsupported or ambiguous findings are routed to manual review rather than presented as confirmed legal conclusions. The report describes the integrated local working copy, its design, test evidence, known limits, and the supplied project design artifacts. It distinguishes verified implementation behavior from features shown only in diagrams or proposed for future deployment.
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\section{Project overview}
+Contract review requires comparing negotiated language with an organization's approved legal positions. This project provides a repeatable, evidence-oriented workflow to surface likely matches, deviations, clauses that were not located, and cases that need human review. It is a decision-support tool; it does not replace legal review.
+\section{Objectives}
+The objectives are to accept practical contract and playbook formats, retrieve relevant contract passages for each position, analyze retrieved passages with a locally hosted language model, preserve source evidence, and produce a reviewable report. The intended design also includes diagrams, schedule, and test documentation for project assessment.
+\section{Scope}
+The integrated working copy supports PDF, TXT, and Markdown contracts and JSON playbooks. It uses Ollama for local generation and a local sentence-transformer for semantic vectors when available. The tested corpus described here is synthetic. Authentication, multi-tenant persistence, OCR, operational monitoring, and production deployment are outside the verified scope.
+
+\chapter{Background and Related Work}
+\section{Retrieval-augmented generation}
+Retrieval-augmented generation (RAG) grounds generation in retrieved external passages, combining a non-parametric memory with a generator \cite{lewis2020rag}. In this system, retrieval narrows the contract text supplied for each playbook position. The model is instructed to make a structured assessment from that evidence. Retrieval does not itself establish legal correctness; source inspection remains necessary.
+\section{Lexical and semantic retrieval}
+BM25 ranks text using term statistics and is useful for exact terminology \cite{robertson1994okapi}. Sentence-BERT-style encoders map text to vectors for similarity comparison \cite{reimers2019sbert}. The integrated local version uses a hybrid score when embeddings are available: $0.65$ semantic similarity plus $0.35$ normalized lexical score. If semantic initialization is unavailable, retrieval falls back to BM25 and reports the selected mode. A displayed retrieval score is a ranking signal, not a calibrated probability of correctness.
+\section{CUAD dataset}
+CUAD is a human-annotated contract-review dataset intended for clause identification research \cite{hendrycks2021cuad}. This application does not train or fine-tune a model on CUAD. No CUAD benchmark result is claimed in this report; the project has used fixtures and synthetic cases for functional checks.
+
+\chapter{Problem Statement and Requirements}
+\section{Problem statement}
+Reviewers need to compare many clauses in long agreements against a structured playbook. Manual review is time-consuming, while ungrounded automated decisions risk false confidence. The system therefore needs to retrieve relevant text, show evidence and provenance, separate supported decisions from uncertainty, and make review status visible.
+\section{Functional requirements}
+\begin{enumerate}
+\item Accept a JSON playbook and PDF/TXT/Markdown contract.
+\item Extract contract text while retaining available page, section, and offset metadata.
+\item Split long documents into overlapping chunks and retrieve candidates for each playbook position.
+\item Analyze candidate evidence using local Ollama where enabled and reachable.
+\item Validate cited quotes against source chunks and expose retrieval and analysis metadata.
+\item Return review-required outcomes when evidence is ambiguous or unsupported; distinguish not-located from proven absent.
+\item Provide a downloadable comparison report.
+\end{enumerate}
+\section{Quality and non-functional goals}
+The design favors local processing, explainability, bounded inputs, and conservative handling of uncertainty. The current application is a local prototype-quality deployment artifact rather than a hardened multi-user production service. A production release would require a security review, persistent job and data handling, operational monitoring, load testing, and a validated deployment configuration.
+
+\chapter{Solution Design}
+\section{Architecture and data flow}
+Figure~\ref{fig:workflow} summarizes the implemented analysis path. The user selects a contract and playbook, extraction and chunking preserve source context, retrieval selects candidate chunks, and analysis produces a status whose evidence is checked before display/export.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small,node distance=6mm and 9mm,
+  box/.style={draw=DeepNavy,fill=SoftRule!35,rounded corners=2pt,align=center,minimum height=10mm,text width=38mm,inner sep=3pt},
+  result/.style={box,fill=ThaparRed!10,draw=ThaparRed},
+  arr/.style={-{Stealth[length=2.2mm]},thick,color=Slate}]
+  \node[box] (a) {Upload contract\\+ JSON playbook};
+  \node[box,right=of a] (b) {Extract text and\\source metadata};
+  \node[box,right=of b] (c) {Chunk with\\overlap};
+  \node[box,below=of c] (d) {Hybrid semantic + BM25\\retrieval (BM25 fallback)};
+  \node[box,left=of d] (e) {Ollama structured\\assessment};
+  \node[box,left=of e] (f) {Verify quoted evidence\\against retrieved source};
+  \node[result,below=of f,xshift=0mm] (g) {Match / Deviation /\\Not located / Review required};
+  \node[result,right=of g] (h) {Comparison\\report};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \draw[arr] (d)--(e); \draw[arr] (e)--(f); \draw[arr] (f)--(g); \draw[arr] (g)--(h);
+\end{tikzpicture}
+\caption{Implemented comparison workflow, simplified from the local code path.}\label{fig:workflow}\end{figure}
+\section{Ingestion and chunking}
+Supported files are parsed into text with source metadata where available. The default chunk size is configured as 400 token-equivalent units and converted to approximately 1,600 characters, with approximately 15 percent overlap (240 characters). This character-based approximation is not a model tokenizer guarantee. PDF extraction quality depends on the PDF having an accessible text layer; scanned-page OCR is not verified.
+\section{Retrieval and analysis}
+For each playbook position, the system forms a query and ranks contract chunks. Hybrid retrieval combines semantic and lexical signals as described in Chapter 2. The local vector store may be ephemeral; this implementation does not provide a durable contract corpus. Ollama is contacted through its local HTTP API, with the default model configured as \texttt{qwen2.5:3b}. Embedding and chat generation are separate model operations. A model being installed does not by itself guarantee the app can reach the service; health checks and runtime response determine availability.
+\section{Evidence and decision policy}
+The model returns a structured decision and explanation. Confirmed match/deviation outcomes require a quoted passage that can be verified against retrieved text. If evidence is weak, contradictory, or fails validation, the outcome is review-required. \status{MISSING} means that retrieval did not locate a relevant clause; it is not proof that a clause is absent from the complete agreement. Limited deterministic rules exist for selected patterns, including quantities and some governing-law, renewal, or liability paths; the system is not a comprehensive legal rule engine.
+\section{Outputs}
+The comparison table and detailed finding view expose status, risk, retrieval score and method, analysis method, explanation, approved position, contract evidence, and source reference. The downloadable report retains these details to support reviewer verification.
+
+\chapter{Implementation and Reproducibility}
+\section{Technology and execution}
+The application is implemented in Python with Streamlit. The local working copy contains document ingestion, retrieval, analysis, and reporting modules. A typical local setup is:
+\begin{lstlisting}[basicstyle=\ttfamily\small,breaklines=true]
+python -m venv .venv
+# Activate the environment, then:
+pip install -r requirements.txt
+ollama pull qwen2.5:3b
+ollama serve
+streamlit run review_app.py
+\end{lstlisting}
+Exact command paths can vary with checkout layout. Model and service settings should be checked in the project's configuration. Do not expose an unauthenticated Ollama endpoint to an untrusted network.
+\section{Version boundary and repository state}
+At report preparation, the reviewed public GitHub master revision was \texttt{\seqsplit{eea49982c279cdc894e50b1281aefc39597c092f}}. That public snapshot did not match the local integrated working copy: its comparison module contains an unimplemented stub, while the local copy contains the integrated retrieval and Ollama paths described above. The supplied diagrams were retrieved from the updated public repository. Therefore, this report labels claims about the functional system as belonging to the local working copy and flags design/code differences rather than treating diagrams as proof of implementation. No report files were committed or pushed.
+\section{Provider selection}
+The current verified interface uses local Ollama; an LLM API provider toggle is not part of the verified local application. The deployment diagram depicts alternative local and hosted providers, which is a design option rather than evidence of an implemented toggle. Adding hosted inference requires provider configuration, secret management, privacy controls, and provider-specific error handling.
+
+\chapter{Testing and Results}
+\section{Test approach}
+Testing has covered ingestion and comparison behavior using fixtures and synthetic contracts, plus recorded test-suite runs in the project work. The curated test specification contains 42 cases in seven categories, six cases per category. The case descriptions and expected outcomes are included in Appendix~\ref{app:testcases}.
+\section{Recorded synthetic comparison outcomes}
+Table~\ref{tab:results} reports previously recorded outcomes for four synthetic samples. These are functional examples, not a statistically powered accuracy evaluation. The runs were not repeated while preparing this report.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{@{}lrrrrX@{}}\toprule
+Sample & Match & Deviation & Not located & Review req. & Note\\\midrule
+Contract 01 & 4 & 0 & 0 & 0 & Synthetic example\\
+Contract 02 & 0 & 3 & 0 & 1 & Renewal uncertainty reviewed\\
+Contract 03 & 1 & 1 & 0 & 2 & Ambiguous positions routed to review\\
+Contract 05 & 1 & 3 & 0 & 0 & Hybrid retrieval and source-backed findings\\\bottomrule
+\end{tabularx}\caption{Previously recorded synthetic sample outcomes. Contract 04 was not included in the supplied run summary.}\label{tab:results}\end{table}
+\section{Interpretation and limitations}
+These examples demonstrate the intended pipeline and conservative status policy, but do not establish production accuracy. Prior recorded automated suite runs reported 48, 51, and 48 passing tests in separate checkouts; these counts overlap and must not be summed. Test data and software revisions may differ. CUAD Recall@k, MRR, calibrated classification metrics, blinded legal review, ablation, OCR performance, and security/load evaluations have not been established. The report's accompanying test-case PDF is a test specification; it is not evidence that every listed case has passed.
+
+\chapter{Privacy, Security, and Operational Boundaries}
+The default model endpoint is local loopback and contract text can be processed on the user's machine. Local processing does not alone constitute a complete security guarantee. The verified app does not provide a demonstrated enterprise identity system, role-based access control, tenant isolation, durable encrypted document store, audit retention policy, or production observability. Deployment should restrict network exposure, protect uploaded files and secrets, set retention/deletion rules, and obtain legal/security approval appropriate to the data. Only text-based PDF extraction has been verified; scanned PDFs and OCR require separate validation.
+
+\chapter{Design Artifacts, Gantt Chart, and Test Cases}
+This dedicated chapter contains the ten diagrams supplied by the updated repository, the extended project Gantt chart, and the complete curated test-case document. The diagrams are reproduced without editing. Their consistency with the local implementation is assessed in Table~\ref{tab:alignment}; this report does not silently imply that every depicted component exists in code.
+\section{UML and data-flow diagrams}
+\newcommand{\diagram}[3]{\begin{figure}[H]\centering\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{\reportasset{diagrams/#1}}\caption{#2}\label{#3}\end{figure}}
+\diagram{DFD_level0.png}{Data-flow diagram, level 0}{fig:dfd0}
+\diagram{DFD_level1.png}{Data-flow diagram, level 1}{fig:dfd1}
+\diagram{DFD_level2.png}{Data-flow diagram, level 2}{fig:dfd2}
+\diagram{UseCaseDiagram.png}{Use-case diagram}{fig:usecase}
+\diagram{ER_diagram.png}{Entity-relationship diagram}{fig:er}
+\diagram{Class_Diagram.png}{Class diagram}{fig:class}
+\diagram{Sequence_Diagram.png}{Sequence diagram}{fig:sequence}
+\diagram{Swimlane_Diagram.png}{Swimlane activity diagram}{fig:swimlane}
+\diagram{Collaboration_Diagram.png}{Collaboration diagram}{fig:collab}
+\diagram{Deployment_Diagram.png}{Deployment diagram}{fig:deployment}
+\clearpage
+\section{Diagram-to-implementation consistency review}
+\begin{longtable}{@{}p{0.19\textwidth}p{0.36\textwidth}p{0.36\textwidth}@{}}
+\caption{Consistency notes for supplied design diagrams.}\label{tab:alignment}\\
+\toprule Diagram & Alignment finding & Report treatment / follow-up \\\midrule\endfirsthead
+\toprule Diagram & Alignment finding & Report treatment / follow-up \\\midrule\endhead
+DFD level 0 & Broad actor/system boundary is consistent. & Retained as supplied; implementation details are simplified.\\
+DFD levels 1--2 & Do not fully show the current hybrid retrieval, fallback mode, quote validation, and review-required path. & Retained as design views; add these steps when diagrams are next revised.\\
+Use case & Includes administration and accuracy-evaluation capabilities that are not present as verified UI functions. & Treat these as intended capabilities, not implemented features.\\
+ER & Depicts durable entities/persistence beyond the verified ephemeral/in-process storage behavior. & Do not infer durable storage or authentication from this diagram.\\
+Class & Class/module names and boundaries do not map exactly to the local Python modules and schemas. & Retained for project traceability; code remains authoritative for implementation claims.\\
+Sequence, swimlane, collaboration & Omit or simplify retrieval mode reporting, source quote validation, and uncertain-result routing. & Retained; recommended update is to add evidence validation and review routing.\\
+Deployment & Depicts both hosted API and local inference, FAISS/storage and deployment components not verified in the local UI. & Provider toggle, persistent index, and CI/CD are design proposals unless separately implemented.\\
+\bottomrule\end{longtable}
+\noindent The public repository and local integrated working copy were at different implementation states during report preparation. Diagram review is therefore a consistency check against the described local code path and the public diagram set, not a claim that the remote branch was updated.
+\section{Completed project Gantt chart}
+The completed workbook is included in Appendix files. The chart is rendered in two panels to keep dates and task labels readable at report scale.
+\clearpage
+\begin{figure}[H]\centering\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{\reportasset{gantt_early.png}}\caption{Gantt chart, early schedule period.}\label{fig:gantt-early}\end{figure}
+\clearpage
+\begin{figure}[H]\centering\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{\reportasset{gantt_late.png}}\caption{Gantt chart, later schedule period.}\label{fig:gantt-late}\end{figure}
+\clearpage
+\section{Implemented test cases}\label{app:testcases}
+The following appendix reproduces the full 42-case test specification. Cases define scenarios and expected behavior; individual pass status must be recorded from an executed run and should not be inferred from inclusion here.
+\includepdf[pages=-,landscape=true,scale=0.95,pagecommand={\thispagestyle{plain}}]{\reportappendix{Contract_Playbook_Final_Test_Cases.pdf}}
+
+\chapter{Conclusion and Future Work}
+The local integrated working copy demonstrates a useful contract-to-playbook comparison flow using hybrid retrieval, local Ollama analysis, source evidence, and review-required outcomes. Synthetic examples show the workflow operating, while the evidence and uncertainty policy avoids presenting every model response as a confirmed conclusion. The project is suitable for a supervised demonstration with synthetic or approved sample documents, subject to the stated local-version boundary. It is not yet substantiated as a production legal-review service.
+
+Priority follow-up work is to align diagrams with the actual implementation, reconcile the local integrated code with the public repository, automate the 42-case regression suite, evaluate against a held-out expert-labelled corpus, measure retrieval and classification quality, test scanned documents if required, and complete security, reliability, and deployment reviews. A hosted LLM API option should be designed only with explicit data-governance controls.
+
+\begin{thebibliography}{9}
+\bibitem{lewis2020rag} P. Lewis et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' NeurIPS, 2020. \url{https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html}
+\bibitem{reimers2019sbert} N. Reimers and I. Gurevych, ``Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,'' EMNLP-IJCNLP, 2019. \url{https://aclanthology.org/D19-1410/}
+\bibitem{robertson1994okapi} S. E. Robertson et al., ``Okapi at TREC-3,'' in \emph{Overview of the Third Text REtrieval Conference}, 1994. doi:10.1016/0306-4573(94)00051-4.
+\bibitem{hendrycks2021cuad} D. Hendrycks et al., ``CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review,'' NeurIPS Datasets and Benchmarks, 2021. \url{https://arxiv.org/abs/2103.06268}
+\bibitem{ollama} Ollama, ``Ollama API documentation.'' \url{https://github.com/ollama/ollama/blob/main/docs/api.md}
+\bibitem{repo} Upasna Wadhwa, ``UCS503P 2026--27 Contract Playbook Comparison,'' project repository. \url{https://github.com/UpasnaWadhwa/UCS503P-202627-Contract-Playbook-Comparison}. Reviewed revision: \texttt{\seqsplit{eea49982c279cdc894e50b1281aefc39597c092f}}.
+\end{thebibliography}
+\end{document}
